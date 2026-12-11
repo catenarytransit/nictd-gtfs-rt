@@ -169,17 +169,10 @@ pub async fn train_feed(
 mod tests {
     use super::*;
     use reqwest::Client;
-    use std::{fs, io, path::Path};
-    use zip::ZipArchive;
 
     #[tokio::test]
+    #[ignore = "requires live NICTD endpoint"]
     async fn test_train_feed() {
-        // let trips_file_data = fs::read_to_string("static/trips.txt");
-
-        // println!("Reading gtfs data");
-        // let gtfs_data = gtfs_structures::Gtfs::new("static/").unwrap();
-        // println!("Finished reading gtfs data");
-
         let train_feeds = train_feed(
             &reqwest::ClientBuilder::new()
                 .use_rustls_tls()
@@ -202,10 +195,9 @@ mod jiff_regressions {
     use super::*;
     #[test]
     fn alert_offsets_are_converted_to_the_same_instant() {
-        assert_eq!(
-            timestamp_from_str_u64("2026-11-06T12:00:00-06:00"),
-            timestamp_from_str_u64("2026-11-06T18:00:00Z")
-        );
+        let utc = timestamp_from_str_u64("2026-11-06T18:00:00Z");
+        assert!(utc.is_some());
+        assert_eq!(timestamp_from_str_u64("2026-11-06T12:00:00-06:00"), utc);
         assert!(timestamp_from_str_u64("not a timestamp").is_none());
         assert!(timestamp_from_str_u64("1969-12-31T23:59:59Z").is_none());
     }
