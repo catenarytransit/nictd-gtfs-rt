@@ -4,7 +4,7 @@ use gtfs_realtime::translated_string::Translation;
 use gtfs_realtime::trip_update::stop_time_update::StopTimeProperties;
 use gtfs_realtime::trip_update::{StopTimeEvent, StopTimeUpdate};
 use gtfs_realtime::{
-    Alert, EntitySelector, FeedEntity, FeedMessage, TimeRange, TranslatedString, stop,
+    stop, Alert, EntitySelector, FeedEntity, FeedMessage, TimeRange, TranslatedString,
 };
 use inline_colorization::*;
 use serde::Deserialize;
