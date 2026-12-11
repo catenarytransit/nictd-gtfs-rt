@@ -30,6 +30,8 @@ Then you can test the library using
 cargo test
 ```
 
+The live NICTD endpoint smoke test is opt-in (`cargo test test_train_feed -- --ignored`).
+
 If you want to see the output on `stdout`, use
 
 ```bash
@@ -44,4 +46,4 @@ https://discord.gg/yVV6dguwtq
 
 ### More information
 
-This package uses both https://docs.rs/gtfs-realtime and https://docs.rs/gtfs-structures
+This package uses [gtfs-realtime](https://docs.rs/gtfs-realtime). The alerts converter does not read static GTFS and is independent of the downstream `gtfs-structures` version.
